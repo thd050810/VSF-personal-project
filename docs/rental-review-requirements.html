@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân tích yêu cầu web review trọ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&amp;family=Geist+Mono:wght@400..600&amp;family=Instrument+Serif&amp;family=Noto+Serif&amp;display=swap">
+<style>
+:root {
+  --paper: #f5f5f5;
+  --paper-2: #ececec;
+  --ink: #2d3142;
+  --muted: #4f5d75;
+  --accent: #bf4520;
+  --link: #2e5aa8;
+  --rule-solid: #bfc0c0;
+  --title-font: "Instrument Serif", Georgia, serif;
+  --title-weight: 400;
+}
+:root:lang(vi) { --title-font: "Noto Serif", Georgia, serif; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 Geist, system-ui, sans-serif;
+}
+main { width: min(1280px, calc(100% - 2 * clamp(16px, 4vw, 54px))); margin: 48px auto 80px; }
+header { border-top: 3px solid var(--accent); padding: 24px 0 26px; }
+.eyebrow { color: var(--accent); font: 500 13px/1.5 "Geist Mono", ui-monospace, monospace; margin: 0 0 12px; }
+h1, h2 { font-family: var(--title-font); font-weight: var(--title-weight); line-height: 1.2; }
+h1 { font-size: clamp(37px, 6vw, 76px); margin: 0 0 16px; letter-spacing: -.025em; }
+h2 { font-size: clamp(25px, 3vw, 36px); margin: 0 0 12px; }
+.lead { font-size: clamp(17px, 2vw, 21px); max-width: 62ch; margin: 0; color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: 6px 20px; padding: 12px 0; border-block: 1px solid var(--rule-solid); }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+main > section { margin-top: 42px; }
+p, dd, li { max-width: 84ch; }
+.roles { display: grid; grid-template-columns: 1fr 1.25fr 1.1fr; gap: 16px 24px; margin: 24px 0; }
+.roles > div { padding-top: 10px; border-top: 1px solid var(--rule-solid); }
+.funnel { border-left: 2px solid var(--accent); padding-left: 34px; }
+.rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; }
+dt { font-weight: 650; margin-bottom: 3px; }
+dd { margin: 0; color: var(--muted); }
+.canvas, .table-scroll { width: 100%; overflow-x: auto; }
+.canvas { border: 1px solid var(--rule-solid); }
+.canvas svg { display: block; width: 100%; min-width: 1280px; }
+table { width: 100%; min-width: 720px; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: 13px 12px; border-bottom: 1px solid var(--rule-solid); }
+thead th { background: var(--paper-2); }
+tbody th { width: 155px; }
+table:target, tr:target { background: var(--paper-2); }
+li + li { margin-top: 8px; }
+.small { color: var(--muted); font-size: 14px; }
+@media (max-width: 680px) {
+  main { margin-top: 24px; }
+  .roles, .rules { grid-template-columns: 1fr; }
+}
+@media print {
+  main { width: 100%; margin: 0; }
+  .canvas svg, table { min-width: 0; }
+  nav { display: none; }
+  tr, figure { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="eyebrow">Đề xuất phạm vi MVP</p>
+  <h1>Phân tích yêu cầu web review trọ</h1>
+  <p class="lead">Đọc trải nghiệm của người từng thuê trên bản đồ để biết chỗ trọ có ưu điểm, nhược điểm và tiện ích gì trước khi đi xem.</p>
+</header>
+<nav aria-label="Mục lục">
+  <a href="#scope">Phạm vi</a>
+  <a href="#funnel">Phễu sản phẩm</a>
+  <a id="user-stories" href="rental-review-user-stories.html">User stories</a>
+  <a href="#features">Chức năng</a>
+  <a href="#rules">Quy tắc</a>
+  <a href="#quality">Chất lượng</a>
+  <a href="#decisions">Quyết định cần chốt</a>
+</nav>
+<section aria-labelledby="scope">
+  <h2 id="scope">Bài toán và phạm vi MVP</h2>
+  <p>Trước khi đi xem trọ, người tìm thuê cần biết những điều khó thấy trong tin đăng như tiếng ồn, ngập nước, chi phí thực tế và việc đi chợ hay đi làm có thuận tiện không. Người đã từng thuê tại đó ghi lại trải nghiệm theo địa điểm để người đến sau có cơ sở quyết định.</p>
+  <dl class="roles">
+    <div><dt>Khách tìm trọ</dt><dd>Tìm điểm trọ trên bản đồ, đọc ưu nhược điểm và tiện ích xung quanh để chọn chỗ đáng đi xem.</dd></div>
+    <div><dt>Người từng thuê</dt><dd>Sau khi từng ở tại điểm trọ, xác nhận vị trí và chia sẻ trải nghiệm. Có thể sửa hoặc xóa đánh giá của mình, báo cáo review spam hoặc ghim sai.</dd></div>
+    <div><dt>Người vận hành</dt><dd>Xử lý báo cáo review spam hoặc ghim sai.</dd></div>
+  </dl>
+  <p><strong>Phạm vi đề xuất.</strong> Web tiếng Việt, ưu tiên điện thoại và thí điểm ở một khu vực có dữ liệu ban đầu. Đơn vị đánh giá là <strong>điểm trọ</strong> như một tòa nhà hoặc dãy trọ có cùng địa chỉ. Giá ghi nhận phản ánh thời điểm thuê. Website lưu review của cộng đồng trong hệ thống và hiển thị chúng trên bản đồ của web. Phương án bản đồ nền cho MVP vẫn là MapLibre + OpenFreeMap. Gợi ý địa chỉ, ảnh và xác minh hợp đồng có thể đánh giá sau khi thử nghiệm.</p>
+</section>
+<section aria-labelledby="funnel">
+  <h2 id="funnel">Phễu sản phẩm</h2>
+  <ol class="funnel">
+    <li><strong>Người từng thuê gửi review.</strong> Chọn điểm trọ hoặc xác nhận ghim mới. Ghi ưu điểm, nhược điểm và những tiện ích họ đã dùng.</li>
+    <li><strong>Review xuất hiện trên bản đồ.</strong> Ngay khi gửi thành công, review công khai tại điểm trọ. Nếu người đăng vừa tạo điểm trọ, ghim mới cũng hiện ngay.</li>
+    <li><strong>Người tìm trọ ra quyết định.</strong> Đọc trải nghiệm trong trọ và quanh trọ để quyết định có đưa chỗ đó vào danh sách đi xem.</li>
+    <li><strong>Giai đoạn sau.</strong> Khi khu vực thí điểm có đủ review và có tín hiệu người xem thấy chúng hữu ích, đánh giá nhu cầu trao đổi, liên hệ và đăng cho thuê tại các điểm đã có review.</li>
+  </ol>
+  <p><strong>Cách đo MVP.</strong> Theo dõi số điểm có ít nhất một review công khai, tỷ lệ người bắt đầu viết rồi gửi review, và tỷ lệ phiên tìm trọ mở ít nhất một review. Có thể hỏi một câu tự nguyện về việc review có giúp họ quyết định đi xem trọ hay không. Chốt ngưỡng trước khi xét mở giai đoạn trao đổi và cho thuê.</p>
+</section>
+<section aria-labelledby="features">
+  <h2 id="features">Yêu cầu chức năng và nghiệm thu</h2>
+  <p>Các yêu cầu dưới đây là đề xuất cho MVP. Mã AC là kịch bản nghiệm thu dự kiến.</p>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng yêu cầu chức năng"><table>
+    <thead><tr><th scope="col">Mã</th><th scope="col">Hệ thống cần làm</th><th scope="col">Tiêu chí nghiệm thu</th></tr></thead>
+    <tbody>
+      <tr id="fr-01"><th scope="row">FR-01<br>Xem điểm trọ</th><td>Khách xem điểm có ít nhất một review công khai trong vùng tìm kiếm. Danh sách và ghim dùng chung bộ kết quả.</td><td><strong>AC-01.</strong> Chọn “Tìm trong khu vực này” sau khi kéo bản đồ thì danh sách và ghim cập nhật theo vùng mới. Chọn ghim hoặc mục danh sách mở cùng điểm trọ. Điểm chưa có review công khai không xuất hiện trong kết quả khám phá.</td></tr>
+      <tr id="fr-02"><th scope="row">FR-02<br>Tìm và lọc</th><td>Tìm theo tên hoặc địa chỉ của các điểm đã có trong hệ thống, trong khu vực đang chọn. Lọc theo khoảng giá và điểm trung bình khi dữ liệu tương ứng có sẵn.</td><td><strong>AC-02.</strong> Gõ từ khóa có dấu hoặc không dấu vẫn tìm được tên tương ứng. Khi áp dụng bộ lọc giá, điểm chưa có dữ liệu giá bị loại khỏi kết quả. Kết quả rỗng có nút xóa bộ lọc.</td></tr>
+      <tr id="fr-03"><th scope="row">FR-03<br>Gắn review vào điểm trọ</th><td>Từ form viết review, người từng thuê chọn điểm đã có hoặc nhập địa chỉ và đặt ghim để thêm điểm mới. Gợi ý điểm gần vị trí nếu địa chỉ tương tự.</td><td><strong>AC-03.</strong> Nếu chọn điểm có sẵn, review dùng ID hiện có. Với điểm mới, hệ thống lưu điểm và review cùng nhau. Ngay sau khi gửi thành công, khách có thể thấy ghim mới trên bản đồ và mở review tại đó. Gửi lại yêu cầu đó không tạo bản trùng. Địa chỉ và ghim là bắt buộc khi tạo điểm mới.</td></tr>
+      <tr id="fr-04"><th scope="row">FR-04<br>Viết đánh giá</th><td>Mỗi tài khoản có một đánh giá đang hoạt động trên mỗi điểm trọ. Bắt buộc 1–5 sao, tháng/năm từng thuê và ít nhất một nhận xét về ưu điểm hoặc nhược điểm. Form gợi ý các mục trong trọ như chi phí, tiếng ồn, an ninh và các mục quanh trọ như chợ, cửa hàng, xe buýt, chỗ gửi xe hoặc đường hay ngập. Các mục tiện ích là tùy chọn.</td><td><strong>AC-04.</strong> Người đăng có thể gửi khi chưa biết tiện ích xung quanh, nhưng hệ thống báo lỗi nếu cả ưu điểm lẫn nhược điểm đều bỏ trống. Quay lại viết ở cùng điểm mở đánh giá hiện có để sửa. Người khác không sửa hay xóa được. Review mới và bản sửa hiện công khai ngay sau khi lưu thành công. Tác giả có thể xóa review của mình.</td></tr>
+      <tr id="fr-05"><th scope="row">FR-05<br>Xem chi tiết</th><td>Trang điểm trọ hiển thị địa chỉ, điểm trung bình và số review. Mỗi review trình bày ưu điểm, nhược điểm và trải nghiệm quanh trọ theo mục riêng, kèm tháng/năm từng thuê. Giá nếu có nằm cạnh thời điểm ghi nhận.</td><td><strong>AC-05.</strong> Review có thông tin gần chợ hiện trong mục “Quanh trọ” với thời điểm từng thuê. Từ bài thiếu thông tin tiện ích, hệ thống không suy ra rằng khu vực không có tiện ích. Khi review được đăng, sửa, xóa, ẩn vì spam hoặc chuyển sang điểm đúng, điểm trung bình, số lượng và giá tham chiếu của các điểm liên quan cập nhật theo các review công khai.</td></tr>
+      <tr id="fr-06"><th scope="row">FR-06<br>Báo cáo spam hoặc ghim sai</th><td>Người đã đăng nhập có thể báo cáo review spam hoặc ghim sai. Người vận hành chỉ xử lý khi có báo cáo.</td><td><strong>AC-06.</strong> Gửi báo cáo chỉ tạo hồ sơ xử lý. Nếu xác nhận spam, người vận hành có thể ẩn review. Nếu xác nhận ghim sai, họ có thể sửa tọa độ hoặc chuyển review sang đúng điểm. Nếu báo cáo không có căn cứ, họ đóng hồ sơ. Chỉ người vận hành được xử lý. Nhật ký lưu người xử lý, thời gian, hành động và lý do.</td></tr>
+      <tr id="fr-07"><th scope="row">FR-07<br>Tài khoản</th><td>Khách đăng nhập khi muốn đăng hoặc báo cáo. Phiên hết hạn yêu cầu xác thực lại.</td><td><strong>AC-07.</strong> Khách đọc được review công khai. Khi khách bấm “Viết đánh giá” và đăng nhập thành công, web đưa họ về form của đúng điểm trọ. Backend từ chối yêu cầu ghi khi phiên hết hạn.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section aria-labelledby="rules">
+  <h2 id="rules">Quy tắc dữ liệu và xử lý ngoại lệ</h2>
+  <dl class="rules">
+    <div><dt>Điểm trọ và đánh giá</dt><dd>Một điểm trọ có nhiều đánh giá. Điểm mới và review đầu tiên được lưu cùng nhau để ghim mới có review khi xuất hiện công khai. Khi review công khai cuối cùng bị xóa hoặc ẩn, điểm rời khỏi kết quả khám phá.</dd></div>
+    <div><dt>Nguồn thông tin về tiện ích</dt><dd>Trong MVP, tiện ích quanh trọ đến từ nội dung người từng thuê tự ghi và gắn với thời điểm họ ở. Nhãn “Người từng thuê ghi nhận” giúp người đọc hiểu nguồn thông tin về khoảng cách, đường đi hoặc tiện ích.</dd></div>
+    <div><dt>Giá để lọc</dt><dd>Đề xuất lấy giá từ đánh giá công khai có giá với tháng/năm thuê gần nhất. Hiển thị tháng/năm cạnh giá. Giữ giá theo VND/tháng và dùng cùng giá tham chiếu trong thẻ chi tiết lẫn bộ lọc.</dd></div>
+    <div><dt>Điểm nghi trùng</dt><dd>So khớp theo khoảng cách và địa chỉ chuẩn hóa để gợi ý. Người đăng quyết định dùng điểm có sẵn hoặc tiếp tục tạo ghim mới. Hai dãy trọ sát nhau vẫn có thể là hai điểm khác nhau.</dd></div>
+    <div><dt>Vị trí và tên hiển thị</dt><dd>Đặt ghim ở lối vào hoặc vị trí chung của điểm trọ. Trang review dùng tên hiển thị của người đánh giá.</dd></div>
+  </dl>
+</section>
+<section aria-labelledby="quality">
+  <h2 id="quality">Yêu cầu phi chức năng</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Bảng yêu cầu phi chức năng"><table>
+    <thead><tr><th scope="col">Yêu cầu</th><th scope="col">Cách kiểm tra đề xuất</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">NFR-01 · Dùng trên điện thoại</th><td>Ở màn hình rộng 360 px, mở được danh sách, bộ lọc và trang chi tiết. Thao tác đọc và chọn điểm trọ có thể thực hiện bằng bàn phím qua danh sách.</td></tr>
+      <tr><th scope="row">NFR-02 · Tải dữ liệu</th><td>Mục tiêu khởi điểm: API lấy danh sách phản hồi p95 ≤ 500 ms với 1.000 điểm mẫu và 20 người dùng đồng thời, đo riêng thời gian tải bản đồ nền. Kết quả có giới hạn và phân trang khi cần.</td></tr>
+      <tr><th scope="row">NFR-03 · Phân quyền và ghi dữ liệu</th><td>Kiểm tra quyền tại backend. Yêu cầu gửi lặp không tạo thêm bản ghi. Review đã xóa hoặc bị ẩn vì spam không xuất hiện trong phản hồi công khai.</td></tr>
+      <tr><th scope="row">NFR-04 · Khi mất bản đồ nền</th><td>Danh sách, bộ lọc và trang chi tiết vẫn dùng được. Khi đang thêm điểm, giữ nội dung đã nhập và cho thử lại phần xác nhận ghim.</td></tr>
+      <tr><th scope="row">NFR-05 · Chi phí bản đồ</th><td>MVP dùng MapLibre và OpenFreeMap với ghi nguồn trên bản đồ. Tìm trọ truy vấn dữ liệu của web. Khi chạy kịch bản xem trọ và đặt ghim, kiểm tra rằng web không gọi API tìm địa chỉ trả phí.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+<section aria-labelledby="decisions">
+  <h2 id="decisions">Các quyết định cần chốt trước khi ra mắt</h2>
+  <ol>
+    <li><strong>Khu vực thí điểm và dữ liệu khởi tạo.</strong> Chọn một khu vực để mời người từng thuê đóng góp và kiểm tra độ chi tiết của bản đồ nền ngoài thực tế.</li>
+    <li><strong>Đơn vị đánh giá.</strong> Xác nhận đánh giá theo dãy/tòa nhà hay cần phân biệt từng phòng ngay từ đầu. Bản này đề xuất theo dãy/tòa nhà.</li>
+    <li><strong>Xử lý báo cáo.</strong> Xác định người tiếp nhận báo cáo spam và ghim sai. Nếu đặt mục tiêu thời gian xử lý, tính từ lúc nhận báo cáo.</li>
+    <li><strong>Gợi ý địa chỉ.</strong> Đo tỷ lệ người đăng đặt ghim thành công và thời gian hoàn thành. Thử API địa chỉ trên địa chỉ thật ở khu vực thí điểm nếu bước tìm vị trí làm người dùng bỏ dở.</li>
+  </ol>
+  <p class="small">Tham chiếu kỹ thuật · <a href="https://openfreemap.org/quick_start/">Tích hợp OpenFreeMap với MapLibre</a></p>
+</section>
+</main>
+</body>
+</html>
